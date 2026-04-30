@@ -11,12 +11,16 @@
     "action": {
         "default_title": "Vault Toolbox - Unhinged Edition"
     },
-    "permissions": ["storage", "cookies"],
+    "permissions": ["storage", "cookies", "identity"],
+    "oauth2": {
+        "scopes": ["https://www.googleapis.com/auth/generative-language"]
+    },
     "host_permissions": [
         "https://*.veevavault.com/*",
         "https://*.veevavault.cn/*",
         "https://*.vaultdev.com/*",
-        "https://*.vaultpvm.com/*"
+        "https://*.vaultpvm.com/*",
+        "https://generativelanguage.googleapis.com/*"
     ],
     "background": {
         "service_worker": "background.js"

@@ -1,5 +1,5 @@
 import { Text, Heading, Flex, Image, HeadingProps, TextProps, ImageProps } from '@chakra-ui/react';
-import logo from '../../../images/unhinged-logo.svg';
+import logo from '../../../images/unhinged-logo.png';
 
 export default function VaultInfoHeader() {
     return (

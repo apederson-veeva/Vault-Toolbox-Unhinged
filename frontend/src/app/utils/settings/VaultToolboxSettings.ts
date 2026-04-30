@@ -34,6 +34,9 @@ export const defaultSettings: VaultToolboxSettings = {
             showVaultAdminLinks: true,
         },
     },
+    didt: {
+        enabled: true,
+    },
 };
 
 interface SettingsMetadataItem {
@@ -47,6 +50,7 @@ type PageSettingsMetadataType = {
     dataTools: SettingsMetadataItem;
     fileBrowser: SettingsMetadataItem;
     dataNavigator: SettingsMetadataItem;
+    didt: SettingsMetadataItem;
 };
 
 export const PageSettingsMetadata: PageSettingsMetadataType = {
@@ -70,6 +74,11 @@ export const PageSettingsMetadata: PageSettingsMetadataType = {
         label: 'Data Navigator',
         infoText:
             'Allows you to <b>View</b> all record field values and <b>Navigate</b> to related records in those fields.',
+    },
+    didt: {
+        label: 'DIDT?',
+        infoText:
+            'Allows you to <b>Retrieve</b> your audit trail activity and <b>Generate</b> an AI summary of your work.',
     },
 };
 

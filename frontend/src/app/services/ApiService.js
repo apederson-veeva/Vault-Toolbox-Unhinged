@@ -37,7 +37,7 @@ import {
 import { retrievePicklistValues as vapilRetrievePicklistValues } from './vapil/PicklistRequest';
 import { query as vapilQuery, queryByPage as vapilQueryByPage } from './vapil/QueryRequest';
 import { retrieveUserMetadata as vapilRetrieveUserMetadata } from './vapil/UserRequest';
-import { getAPIEndpoint, HTTP_HEADER_AUTHORIZATION } from './vapil/VaultRequest';
+import { getAPIEndpoint, HTTP_HEADER_AUTHORIZATION, request, RequestMethod, getPaginationEndpoint } from './vapil/VaultRequest';
 
 export const VAULT_CLIENT_ID = 'veeva-vault-toolbox';
 
@@ -440,6 +440,84 @@ export async function retrieveJobStatus(jobId) {
     try {
         const { response } = await vapilRetrieveJobStatus(jobId);
         return response;
+    } catch (error) {
+        return handleErrors(error);
+    }
+}
+
+/**
+ * Retrieves the System Audit Trail.
+ * @param {Object} params { startDate, endDate, usernames }
+ * @returns Vault Response
+ */
+export async function retrieveSystemAuditTrail({ startDate, endDate, usernames }) {
+    try {
+        const endpoint = getAPIEndpoint(
+            `/audittrail/system_audit_trail?start_date=${startDate}&end_date=${endDate}&usernames=${usernames}`,
+        );
+        const response = await request(endpoint, {
+            method: RequestMethod.GET,
+            headers: await getAuthorizationHeader(),
+        });
+        return await response.json();
+    } catch (error) {
+        return handleErrors(error);
+    }
+}
+
+/**
+ * Retrieves the Document Audit Trail.
+ * @param {Object} params { startDate, endDate, usernames }
+ * @returns Vault Response
+ */
+export async function retrieveDocumentAuditTrail({ startDate, endDate, usernames }) {
+    try {
+        const endpoint = getAPIEndpoint(
+            `/audittrail/document_audit_trail?start_date=${startDate}&end_date=${endDate}&usernames=${usernames}`,
+        );
+        const response = await request(endpoint, {
+            method: RequestMethod.GET,
+            headers: await getAuthorizationHeader(),
+        });
+        return await response.json();
+    } catch (error) {
+        return handleErrors(error);
+    }
+}
+
+/**
+ * Retrieves the Object Audit Trail.
+ * @param {Object} params { startDate, endDate, usernames }
+ * @returns Vault Response
+ */
+export async function retrieveObjectAuditTrail({ startDate, endDate, usernames }) {
+    try {
+        const endpoint = getAPIEndpoint(
+            `/audittrail/object_record_audit_trail?start_date=${startDate}&end_date=${endDate}&usernames=${usernames}`,
+        );
+        const response = await request(endpoint, {
+            method: RequestMethod.GET,
+            headers: await getAuthorizationHeader(),
+        });
+        return await response.json();
+    } catch (error) {
+        return handleErrors(error);
+    }
+}
+
+/**
+ * Retrieves an Audit Trail by page URL.
+ * @param {string} pageUrl
+ * @returns Vault Response
+ */
+export async function retrieveAuditByPage(pageUrl) {
+    try {
+        const endpoint = getPaginationEndpoint(pageUrl);
+        const response = await request(endpoint, {
+            method: RequestMethod.GET,
+            headers: await getAuthorizationHeader(),
+        });
+        return await response.json();
     } catch (error) {
         return handleErrors(error);
     }

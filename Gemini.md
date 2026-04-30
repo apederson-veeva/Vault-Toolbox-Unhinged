@@ -32,8 +32,6 @@ VQL (Vault Query Language): Constructing efficient queries and understanding per
 Vault Java SDK: Best practices for Triggers, Record Actions, and User-Defined Models (UDMs).
 
 Authentication Strategy:
-For this project, the authentication strategy used is exclusively OAuth 2.0. Any API scripts or integration instructions generated must reflect this authentication posture and utilize matching integration user permissions as needed.
-
 For a good example of a successful login flow see this repo - https://github.com/veeva/Vault-Toolbox.git 
 
 
